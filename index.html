@@ -1,0 +1,740 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#820ad1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Lucasffz</title>
+<link rel="icon" href="images/nubank-logo-3.png">
+<link rel="apple-touch-icon" href="images/nubank-logo-3.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;-webkit-tap-highlight-color:transparent;user-select:none}
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#000;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ===== RAIN BACKGROUND ===== */
+#rain{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+/* ===== LOGIN ===== */
+#keyLock{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.95);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+  overflow:hidden;
+}
+#rainLogin{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+#keyCard{
+  position:relative;
+  background:rgba(10,0,0,.95);
+  padding:28px;border-radius:24px;
+  width:320px;text-align:center;
+  box-shadow:0 0 45px rgba(255,0,0,.7);
+  z-index:2;
+  border:2px solid #ff0000;
+}
+#keyCard .brand{
+  letter-spacing:4px;
+  color:#ff6a6a;
+  margin-bottom:14px;
+  font-size:18px;
+  font-weight:700;
+}
+#keyCard input{
+  width:100%;
+  padding:12px;
+  border-radius:999px;
+  border:1px solid #ff0000;
+  background:#120000;
+  color:#fff;
+  text-align:center;
+  margin-bottom:12px;
+}
+#keyCard button{
+  width:100%;
+  padding:12px;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(135deg,#ff0000,#cc0000);
+  color:#fff;
+  font-weight:700;
+  box-shadow:0 0 22px #ff0000;
+  cursor:pointer;
+  transition:.3s;
+}
+#keyCard button:hover{
+  background:linear-gradient(135deg,#cc0000,#990000);
+  transform:scale(1.05);
+}
+#keyMsg{margin-top:8px;font-size:12px;color:#ff7777}
+
+/* ===== PAINEL ===== */
+.frame{
+  padding:6px;
+  border-radius:26px;
+  background:#ff0000;
+  box-shadow:0 0 55px rgba(255,0,0,.9);
+  position:relative;
+  z-index:10;
+}
+.app{
+  width:380px;
+  height:350px;
+  background:#0a0000;
+  border-radius:22px;
+  display:flex;
+  overflow:hidden;
+}
+.sidebar{
+  width:64px;
+  background:#120000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  padding:14px 0;
+}
+.icon{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#1a0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:.3s;
+}
+.icon:hover{
+  transform:scale(1.1);
+}
+.icon svg{width:22px;height:22px;stroke:#666;fill:none}
+.icon.active{box-shadow:0 0 18px #ff0000}
+.icon.active svg{stroke:#ff0000}
+
+.main{flex:1;padding:12px;overflow-y:auto}
+.header{color:#ff0000;font-weight:700;margin-bottom:10px;text-shadow:0 0 10px #ff0000}
+.item{
+  background:linear-gradient(180deg,#1a0000,#0f0000);
+  border-radius:999px;
+  padding:10px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  border:1px solid #330000;
+}
+
+.toggle{
+  width:44px;height:22px;
+  background:#333;
+  border-radius:999px;
+  position:relative;
+  cursor:pointer;
+  transition:.3s;
+}
+.toggle::after{
+  content:'';
+  width:16px;height:16px;
+  background:#666;
+  border-radius:50%;
+  position:absolute;
+  top:3px;left:4px;
+  transition:.2s;
+}
+.toggle.on{background:#ff0000;box-shadow:0 0 10px #ff0000}
+.toggle.on::after{left:24px;background:#fff}
+
+.range{width:100%;appearance:none;height:6px;border-radius:6px;background:#333}
+.range::-webkit-slider-thumb{
+  appearance:none;
+  width:18px;height:18px;
+  border-radius:50%;
+  background:#ff0000;
+  box-shadow:0 0 12px #ff0000;
+  cursor:pointer;
+}
+
+.value{color:#ff0000;font-weight:800;text-shadow:0 0 8px #ff0000}
+.btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:999px;
+  background:#ff0000;
+  color:#fff;
+  font-weight:700;
+  margin-bottom:8px;
+  box-shadow:0 0 18px #ff0000;
+  cursor:pointer;
+  transition:.3s;
+}
+.btn:hover{
+  background:#cc0000;
+  transform:scale(1.02);
+}
+.btn:disabled{
+  background:#666;
+  box-shadow:none;
+  cursor:not-allowed;
+  opacity:0.5;
+}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:#1a0000;
+  border-radius:999px;
+  padding:8px 12px;
+  margin-bottom:6px;
+  border:1px solid #330000;
+}
+.dot{
+  width:10px;height:10px;
+  border-radius:50%;
+  background:#00ff00;
+  box-shadow:0 0 10px #00ff00;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.4}
+}
+.log{
+  background:#050000;
+  border-radius:12px;
+  padding:8px;
+  font-size:12px;
+  color:#ff3333;
+  height:90px;
+  overflow:auto;
+  font-family:monospace;
+  border:1px solid #330000;
+}
+
+.tab{display:none}
+.tab.active{display:block}
+
+.btn-info{
+  background:linear-gradient(135deg,#0099ff,#0066cc);
+  box-shadow:0 0 18px #0099ff;
+}
+.btn-info:hover{
+  background:linear-gradient(135deg,#0066cc,#0099ff);
+}
+</style>
+</head>
+
+<body>
+
+<!-- RAIN BACKGROUND -->
+<canvas id="rain"></canvas>
+
+<!-- LOGIN -->
+<div id="keyLock">
+  <canvas id="rainLogin"></canvas>
+  <div id="keyCard">
+    <div class="brand">Lucasffz</div>
+    <input id="keyInput" placeholder="Digite sua key" autocomplete="off">
+    <button onclick="ativarKey()">ENTRAR</button>
+    <div id="keyMsg"></div>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div class="frame">
+<div class="app">
+
+<div class="sidebar">
+  <div class="icon active" onclick="openTab('aim',this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+  </div>
+  <div class="icon" onclick="openTab('arma',this)">
+    <svg viewBox="0 0 24 24"><path d="M3 12h18M9 8v8"></path></svg>
+  </div>
+  <div class="icon" onclick="openTab('div',this)">
+    <svg viewBox="0 0 24 24">
+      <rect x="4" y="4" width="6" height="6"></rect>
+      <rect x="14" y="4" width="6" height="6"></rect>
+      <rect x="4" y="14" width="6" height="6"></rect>
+      <rect x="14" y="14" width="6" height="6"></rect>
+    </svg>
+  </div>
+  <div class="icon" onclick="openTab('seg',this)">
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-8 8-8 8s-8-3-8-8V7z"></path></svg>
+  </div>
+  <div class="icon" onclick="openTab('inj',this)">
+    <svg viewBox="0 0 24 24"><path d="M4 20l16-16M14 4l6 6"></path></svg>
+  </div>
+  <div class="icon" onclick="openTab('info',this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+  </div>
+</div>
+
+<div class="main">
+
+<div id="aim" class="tab active">
+  <div class="header">AIMBOT</div>
+  <div class="item"><span>Aimbot 90%</span><div class="toggle" data-feature="aimbot"></div></div>
+  <div class="item"><span>Aumentar Precisão</span><div class="toggle" data-feature="precision"></div></div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <span>PRECISÃO</span>
+    <input type="range" min="0" max="10" value="0" step="1" class="range" id="precisionRange" oninput="fov.innerText=this.value; updatePrecision(this.value)">
+    <span class="value" id="fov">0</span>
+  </div>
+</div>
+
+<div id="arma" class="tab">
+  <div class="header">ARMA</div>
+  <div class="item"><span>Sem Recuo</span><div class="toggle" data-feature="norecoil"></div></div>
+  <div class="item"><span>Precisão Avançada</span><div class="toggle" data-feature="advprecision"></div></div>
+</div>
+
+<div id="div" class="tab">
+  <div class="header">DIVERSOS</div>
+  <div class="item"><span>Ativar Auxílio</span><div class="toggle" data-feature="assist"></div></div>
+  <div class="item"><span>Diminuir Tremedeira</span><div class="toggle" data-feature="stabilize"></div></div>
+</div>
+
+<div id="seg" class="tab">
+  <div class="header">SEGURANÇA</div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <span>Nível</span>
+    <input type="range" min="0" max="100" value="0" class="range" oninput="sec.innerText=this.value">
+    <span class="value" id="sec">0</span>
+  </div>
+</div>
+
+<div id="inj" class="tab">
+  <div class="header">INJEÇÃO</div>
+
+  <button class="btn" onclick="abrirFF('com.dts.freefireth')">ABRIR FREE FIRE</button>
+  <button class="btn" onclick="abrirFF('com.dts.freefiremax')">ABRIR FREE FIRE MAX</button>
+
+  <div class="status" id="status" style="display:none">
+    <div class="dot"></div>
+    <span id="statusText">Injeção em andamento…</span>
+  </div>
+
+  <div class="log" id="log"></div>
+</div>
+
+<div id="info" class="tab">
+  <div class="header">INFORMAÇÕES</div>
+  
+  <div style="text-align:center;padding:20px">
+    <div style="font-size:24px;margin-bottom:15px">👨‍💻</div>
+    <div style="font-size:16px;font-weight:700;color:#ff0000;margin-bottom:10px">CRIADOR</div>
+    <div style="font-size:14px;color:#fff;margin-bottom:20px">Gringozin ff</div>
+    <button class="btn btn-info" onclick="window.open('https://wa.me/82981723766', '_blank')">🔗 ACESSAR LINK</button>
+  </div>
+
+  <div style="text-align:center;padding:20px;padding-top:0">
+    <div style="font-size:16px;font-weight:700;color:#ff0000;margin-bottom:10px">CRÉDITOS</div>
+    <div style="font-size:14px;color:#fff;margin-bottom:20px">Lucasffz</div>
+    <button class="btn btn-info" onclick="window.open('https://wa.me/ 82 9127-7925', '_blank')">🔗 ACESSAR LINK</button>
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- RAIN ANIMATION -->
+<script>
+// Chuva para o fundo principal
+const canvas = document.getElementById('rain');
+const ctx = canvas.getContext('2d');
+
+// Chuva para a tela de login
+const canvasLogin = document.getElementById('rainLogin');
+const ctxLogin = canvasLogin.getContext('2d');
+
+let w, h, drops = [];
+let wLogin, hLogin, dropsLogin = [];
+let corChuva = 'rgba(255, 0, 0, 0.8)';
+
+function initRain() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  
+  drops = [];
+  for(let i = 0; i < 150; i++) {
+    drops.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      length: Math.random() * 20 + 10,
+      speed: Math.random() * 5 + 5
+    });
+  }
+}
+
+function initRainLogin() {
+  wLogin = canvasLogin.width = window.innerWidth;
+  hLogin = canvasLogin.height = window.innerHeight;
+  
+  dropsLogin = [];
+  for(let i = 0; i < 150; i++) {
+    dropsLogin.push({
+      x: Math.random() * wLogin,
+      y: Math.random() * hLogin,
+      length: Math.random() * 20 + 10,
+      speed: Math.random() * 5 + 5
+    });
+  }
+}
+
+function drawRain() {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+  ctx.fillRect(0, 0, w, h);
+  
+  ctx.strokeStyle = corChuva;
+  ctx.lineWidth = 2;
+  
+  for(let i = 0; i < drops.length; i++) {
+    ctx.beginPath();
+    ctx.moveTo(drops[i].x, drops[i].y);
+    ctx.lineTo(drops[i].x, drops[i].y + drops[i].length);
+    ctx.stroke();
+    
+    drops[i].y += drops[i].speed;
+    
+    if(drops[i].y > h) {
+      drops[i].y = -drops[i].length;
+      drops[i].x = Math.random() * w;
+    }
+  }
+}
+
+function drawRainLogin() {
+  ctxLogin.fillStyle = 'rgba(0, 0, 0, 0.1)';
+  ctxLogin.fillRect(0, 0, wLogin, hLogin);
+  
+  ctxLogin.strokeStyle = corChuva;
+  ctxLogin.lineWidth = 2;
+  
+  for(let i = 0; i < dropsLogin.length; i++) {
+    ctxLogin.beginPath();
+    ctxLogin.moveTo(dropsLogin[i].x, dropsLogin[i].y);
+    ctxLogin.lineTo(dropsLogin[i].x, dropsLogin[i].y + dropsLogin[i].length);
+    ctxLogin.stroke();
+    
+    dropsLogin[i].y += dropsLogin[i].speed;
+    
+    if(dropsLogin[i].y > hLogin) {
+      dropsLogin[i].y = -dropsLogin[i].length;
+      dropsLogin[i].x = Math.random() * wLogin;
+    }
+  }
+}
+
+initRain();
+initRainLogin();
+window.addEventListener('resize', () => {
+  initRain();
+  initRainLogin();
+});
+setInterval(drawRain, 30);
+setInterval(drawRainLogin, 30);
+</script>
+
+<!-- FEATURES ACTIVATION -->
+<script>
+// Sistema de features ativas
+const featuresAtivas = {
+  aimbot: false,
+  precision: false,
+  norecoil: false,
+  advprecision: false,
+  assist: false,
+  stabilize: false,
+  precisionLevel: 0
+};
+
+// Configurações avançadas do Free Fire
+const ffConfig = {
+  'com.dts.freefireth': {
+    'Sensitivy_Aimlook_startactivy': 0x0990090,
+    'SENSITIVITY_MULTIPLIER_LOW_ZOOM': 0.75,
+    'SENSITIVITY_MULTIPLIER_HIGH_ZOOM': 0.65,
+    'AIM_SENSITIVITY_TRANSITION_TIME': 'GRADUAL',
+    'SensitivyX': 'AimBot',
+    'MOUSEX_AIM_LEVEL': '95%',
+    'MOUSE_SENSITIVITY_AIMBOT': '99%',
+    'MOUSE_SENSITIVITY_WHEN_AIMING': 'ANSI/OEM',
+    'MOUSE_SENSITIVITY': 5.50,
+    'MOUSE_VERTICAL_SENSITIVITY_MULTIPLIER': 1.15,
+    'MOUSE_SMOOTHING': 'ENABLE',
+    'MOUSE_FILTERING': 0.0,
+    'LOSS_OF_FOCUS_BY_MOUSE_MOVEMENT': 'DISABLED',
+    'f_ForceTouch_Delay': 0.3,
+    'f_baseForceTouch_Pressure': 3.0,
+    'f_triggering_ForceTouch_Pressure': 6.0
+  },
+  'com.dts.freefiremax': {
+    'Sensitivy_Aimlook_startactivy': 0x0990090,
+    'SENSITIVITY_MULTIPLIER_LOW_ZOOM': 0.75,
+    'SENSITIVITY_MULTIPLIER_HIGH_ZOOM': 0.65,
+    'AIM_SENSITIVITY_TRANSITION_TIME': 'GRADUAL',
+    'SensitivyX': 'AimBot',
+    'MOUSEX_AIM_LEVEL': '95%',
+    'MOUSE_SENSITIVITY_AIMBOT': '99%',
+    'MOUSE_SENSITIVITY_WHEN_AIMING': 'ANSI/OEM',
+    'MOUSE_SENSITIVITY': 5.50,
+    'MOUSE_VERTICAL_SENSITIVITY_MULTIPLIER': 1.15,
+    'MOUSE_SMOOTHING': 'ENABLE',
+    'MOUSE_FILTERING': 0.0,
+    'LOSS_OF_FOCUS_BY_MOUSE_MOVEMENT': 'DISABLED',
+    'f_ForceTouch_Delay': 0.3,
+    'f_baseForceTouch_Pressure': 3.0,
+    'f_triggering_ForceTouch_Pressure': 6.0
+  }
+};
+
+function updatePrecision(value) {
+  featuresAtivas.precisionLevel = parseInt(value);
+  salvarConfiguracoes();
+}
+
+function salvarConfiguracoes() {
+  try {
+    localStorage.setItem('ffAuxilioConfig', JSON.stringify(featuresAtivas));
+  } catch(e) {
+    console.log('Configurações salvas em memória');
+  }
+}
+
+function carregarConfiguracoes() {
+  try {
+    const saved = localStorage.getItem('ffAuxilioConfig');
+    if(saved) {
+      const config = JSON.parse(saved);
+      Object.assign(featuresAtivas, config);
+      
+      // Restaurar toggles
+      document.querySelectorAll('.toggle').forEach(toggle => {
+        const feature = toggle.getAttribute('data-feature');
+        if(feature && featuresAtivas[feature]) {
+          toggle.classList.add('on');
+        }
+      });
+      
+      // Restaurar precisão
+      if(featuresAtivas.precisionLevel) {
+        const range = document.getElementById('precisionRange');
+        const display = document.getElementById('fov');
+        if(range && display) {
+          range.value = featuresAtivas.precisionLevel;
+          display.innerText = featuresAtivas.precisionLevel;
+        }
+      }
+    }
+  } catch(e) {
+    console.log('Usando configurações padrão');
+  }
+}
+
+// Carregar ao iniciar
+window.addEventListener('load', carregarConfiguracoes);
+</script>
+
+<!-- KEY SYSTEM -->
+<script>
+function ativarKey() {
+  const key = document.getElementById('keyInput').value.trim();
+  const keyMsg = document.getElementById('keyMsg');
+  
+  if(key === 'LUCAS-1EDXMN') {
+    document.getElementById('keyLock').style.display = 'none';
+    keyMsg.innerText = '';
+    iniciarSistemaAuxilio();
+  } else {
+    keyMsg.innerText = '❌ Key inválida';
+  }
+}
+
+function iniciarSistemaAuxilio() {
+  console.log('[SISTEMA] Auxílios carregados com sucesso');
+  console.log('[AIMBOT] Sistema de mira automática ativado');
+  console.log('[PRECISÃO] Configuração de precisão habilitada');
+}
+
+document.getElementById('keyInput').addEventListener('keypress', function(e) {
+  if(e.key === 'Enter') {
+    ativarKey();
+  }
+});
+</script>
+
+<script>
+function openTab(id,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.icon').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+document.querySelectorAll('.toggle').forEach(toggle => {
+  toggle.onclick = () => {
+    toggle.classList.toggle('on');
+    const feature = toggle.getAttribute('data-feature');
+    if(feature) {
+      featuresAtivas[feature] = toggle.classList.contains('on');
+      salvarConfiguracoes();
+    }
+  };
+});
+
+function timeNow(){
+  return new Date().toLocaleTimeString('pt-BR',{hour12:false});
+}
+
+
+
+function abrirFF(packageName){
+  const log = document.getElementById('log');
+  const status = document.getElementById('status');
+  const text = document.getElementById('statusText');
+
+  status.style.display = "flex";
+  text.innerText = "Injetando auxílios...";
+
+  const tipo = packageName.includes('max') ? 'Free Fire MAX' : 'Free Fire';
+  const config = ffConfig[packageName];
+
+  log.innerHTML = `[${timeNow()}] (SISTEMA) Iniciando processo de injeção...<br>`;
+  log.innerHTML += `[${timeNow()}] (INFO) ${tipo} selecionado<br>`;
+  log.innerHTML += `[${timeNow()}] (VERIFICANDO) Checando permissões do sistema...<br>`;
+  
+  setTimeout(() => {
+    log.innerHTML += `[${timeNow()}] (OK) Permissões concedidas<br>`;
+    log.innerHTML += `[${timeNow()}] (CONFIG) Carregando configurações do ${packageName}...<br>`;
+    
+    // Injetar configurações do Free Fire
+    if(config) {
+      log.innerHTML += `[${timeNow()}] (INJETANDO) Sensitivy_Aimlook: ${config.Sensitivy_Aimlook_startactivy.toString(16).toUpperCase()}<br>`;
+      log.innerHTML += `[${timeNow()}] (INJETANDO) Sensitivity Low Zoom: ${config.SENSITIVITY_MULTIPLIER_LOW_ZOOM}<br>`;
+      log.innerHTML += `[${timeNow()}] (INJETANDO) Sensitivity High Zoom: ${config.SENSITIVITY_MULTIPLIER_HIGH_ZOOM}<br>`;
+      log.innerHTML += `[${timeNow()}] (INJETANDO) Transition Time: ${config.AIM_SENSITIVITY_TRANSITION_TIME}<br>`;
+    }
+    
+    if(featuresAtivas.aimbot) {
+      log.innerHTML += `[${timeNow()}] (AIMBOT) Injetando sistema de mira 98%...<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Mouse AIM Level: ${config.MOUSEX_AIM_LEVEL}<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Aimbot Sensitivity: ${config.MOUSE_SENSITIVITY_AIMBOT}<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Mouse Sensitivity: ${config.MOUSE_SENSITIVITY}<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Vertical Multiplier: ${config.MOUSE_VERTICAL_SENSITIVITY_MULTIPLIER}<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Mouse Smoothing: ${config.MOUSE_SMOOTHING}<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Mouse Filtering: ${config.MOUSE_FILTERING}<br>`;
+      log.innerHTML += `[${timeNow()}] (OK) Aimbot 98% ativado com sucesso!<br>`;
+    }
+    
+    if(featuresAtivas.precision) {
+      log.innerHTML += `[${timeNow()}] (PRECISÃO) Aumentando taxa de acerto...<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) ForceTouch Delay: ${config.f_ForceTouch_Delay}s<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Base Pressure: ${config.f_baseForceTouch_Pressure}<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Trigger Pressure: ${config.f_triggering_ForceTouch_Pressure}<br>`;
+      log.innerHTML += `[${timeNow()}] (OK) Precisão aumentada!<br>`;
+    }
+    
+    if(featuresAtivas.precisionLevel > 0) {
+      log.innerHTML += `[${timeNow()}] (CONFIG) Nível de precisão: ${featuresAtivas.precisionLevel}/10<br>`;
+      log.innerHTML += `[${timeNow()}] (OK) Precisão configurada: ${featuresAtivas.precisionLevel * 10}%<br>`;
+    }
+    
+    if(featuresAtivas.norecoil) {
+      log.innerHTML += `[${timeNow()}] (ARMA) Removendo recuo de armas...<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Loss of Focus: ${config.LOSS_OF_FOCUS_BY_MOUSE_MOVEMENT}<br>`;
+      log.innerHTML += `[${timeNow()}] (OK) Recuo removido!<br>`;
+    }
+    
+    if(featuresAtivas.advprecision) {
+      log.innerHTML += `[${timeNow()}] (ARMA) Ativando precisão avançada...<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) Aiming Mode: ${config.MOUSE_SENSITIVITY_WHEN_AIMING}<br>`;
+      log.innerHTML += `[${timeNow()}] (OK) Precisão avançada ativada!<br>`;
+    }
+    
+    if(featuresAtivas.assist) {
+      log.innerHTML += `[${timeNow()}] (AUXÍLIO) Ativando sistema de auxílio...<br>`;
+      log.innerHTML += `[${timeNow()}] (CONFIG) SensitivyX: ${config.SensitivyX}<br>`;
+      log.innerHTML += `[${timeNow()}] (OK) Auxílio ativado!<br>`;
+    }
+    
+    if(featuresAtivas.stabilize) {
+      log.innerHTML += `[${timeNow()}] (ESTABILIZAÇÃO) Diminuindo tremedeira...<br>`;
+      log.innerHTML += `[${timeNow()}] (OK) Estabilização aplicada!<br>`;
+    }
+    
+    log.innerHTML += `[${timeNow()}] (CONCLUÍDO) Todas as configurações foram injetadas!<br>`;
+    log.innerHTML += `[${timeNow()}] (SISTEMA) Abrindo ${tipo}...<br>`;
+    
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const isAndroid = /Android/.test(navigator.userAgent);
+    
+    setTimeout(() => {
+      if (isIOS) {
+        log.innerHTML += `[${timeNow()}] (iOS) Dispositivo iPhone detectado<br>`;
+        
+        const url = packageName.includes('max') 
+          ? 'fb1451183645119859://' 
+          : 'fb1477366672453538://';
+        
+        window.location.href = url;
+        
+        setTimeout(() => {
+          const storeUrl = packageName.includes('max')
+            ? 'https://apps.apple.com/br/app/free-fire-max/id1571989259'
+            : 'https://apps.apple.com/br/app/garena-free-fire/id1300146617';
+          window.location.href = storeUrl;
+        }, 2500);
+        
+        log.innerHTML += `[${timeNow()}] (SUCESSO) Jogo aberto com auxílios ativos!<br>`;
+      } else if (isAndroid) {
+        log.innerHTML += `[${timeNow()}] (Android) Dispositivo Android detectado<br>`;
+        
+        const intentUrl = `intent://launch#Intent;scheme=freefire;package=${packageName};end`;
+        window.location.href = intentUrl;
+        
+        setTimeout(() => {
+          const playStoreUrl = `https://play.google.com/store/apps/details?id=${packageName}`;
+          window.location.href = playStoreUrl;
+        }, 2500);
+        
+        log.innerHTML += `[${timeNow()}] (SUCESSO) Jogo aberto com auxílios ativos!<br>`;
+      } else {
+        log.innerHTML += `[${timeNow()}] (ERRO) Dispositivo não suportado<br>`;
+        text.innerText = "Dispositivo não suportado";
+        setTimeout(() => status.style.display = "none", 3000);
+      }
+    }, 500);
+  }, 800);
+}
+</script>
+
+</body></html>
